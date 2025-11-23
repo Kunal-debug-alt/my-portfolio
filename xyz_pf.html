@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kunal | Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary-color: #0165fc;
+            --dark-color: #1b1b1b;
+            --light-color: #d0d0d0;
+            --text-color: #111111;
+            --card-bg: #faf4f4;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--dark-color);
+            color: #faf8f8;
+            padding: 60px 20px;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        section {
+            padding: 50px 20px;
+            max-width: 960px;
+            margin: auto;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            font-weight: 600;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+            border-radius: 2px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover, .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(9, 9, 9, 0.15);
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .content-card.color-about { background-color: #ecf2f7; }
+        .content-card.color-contact { background-color: #f3f6f7; }
+
+        .card.color-1 { background-color: #e3f2fd; }
+        .card.color-2 { background-color: #e4e8fa; }
+        .card.color-3 { background-color: #f0fafc; }
+        .card.color-4 { background-color: #f0fbf8; }
+        .card.color-5 { background-color: #f8f8f5; }
+        .card.color-6 { background-color: #f0f4f9; }
+
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.4rem;
+        }
+
+        footer {
+            background: var(--dark-color);
+            color: #fcf9f9;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #0657ae;
+            text-decoration: underline;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 16px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .project-link:hover {
+            background-color: #0056b3;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* Education Section Styles */
+        .education-card {
+            background: #eef5fc;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-top: 20px;
+        }
+
+        .education-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .education-icon {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .education-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .education-title h3 {
+            margin: 0 0 2px 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .education-title .college {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .education-body .year {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .progress-info {
+             display: flex;
+             justify-content: space-between;
+             width: 100%;
+             margin-bottom: 8px;
+             font-size: 0.9rem;
+             color: #555;
+        }
+
+        .progress-info .progress-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 50%; /* 2 out of 4 years */
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            animation: fillProgress 2s ease-out forwards;
+        }
+
+        @keyframes fillProgress {
+            from { width: 0; }
+            to { width: 50%; }
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 900px;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            animation: zoomIn 0.3s ease-out;
+            display: flex; /* Use flexbox for layout */
+            gap: 25px; /* Space between image and text */
+        }
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            max-height: 70vh;
+            object-fit: contain;
+       }
+
+
+        .image-container {
+            flex: 1 1 60%; /* Image takes up more space */
+            position: relative;
+        }
+
+        .text-container {
+            flex: 1 1 40%; /* Text takes up less space */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #aaa;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            line-height: 1;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #333;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .modal-content h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .dots-container {
+            text-align: center;
+            padding: 15px 0 5px;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 13px;
+            width: 13px;
+            margin: 0 4px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+        }
+
+        .active, .dot:hover {
+            background-color: var(--primary-color);
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            margin-top: -30px; /* Adjust vertical centering */
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0,0,0,0.3);
+        }
+
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .prev:hover, .next:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive adjustments for mobile */
+        @media (max-width: 768px) {
+            .modal-content {
+                flex-direction: column;
+                width: 95%;
+                margin: 20px auto;
+                padding: 20px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .modal-content h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Kunal Gajbe</h1>
+    <p>Electronics (VLSI) Student | Project Builder | Tech Enthusiast
+        Seeking challenging roles in VLSI Design, focusing on innovation and practical solutions.
+    </p>
+</header>
+
+<section>
+    <h2>About Me</h2>
+    <div class="content-card color-about"> <p>
+            I'm Kunal, an Electronics Engineering (VLSI Design & Technology) student at
+            VCET, Vasai. I love working on projects related to electronics, IoT, sensors,
+            and tech models that solve real-life problems and love building practical circuits.
+            I'm passionate about learning new technologies and applying them to create innovative solutions.
+            skills include Circuit Design, Microcontrollers (Arduino, ESP32), FPGA,VHDL Coding and basic programming.
+                    </p>
+        </div> 
+</section>
+
+<section>
+    <h2>Education</h2>
+    <div class="education-card">
+        <div class="education-header">
+            <div class="education-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.49 10.51L12 14.01l6.51-3.5L12 7l-6.51 3.51zM12 15.67L3.44 11L12 6.33 20.56 11 12 15.67z"/>
+                    <path d="M21.94,17.45l-9.94,5.45l-9.94,-5.45l0.94,-0.52l9,4.91l9,-4.91l0.94,0.52z"/>
+                </svg>
+            </div>
+            <div class="education-title">
+                <h3>B.E. in Electronics Engineering (VLSI Design & Technology)</h3>
+                <p class="college">VCET, Vasai</p>
+            </div>
+        </div>
+        <div class="education-body">
+            <p class="year">2024 - 2028 | Currently in Second Year</p>
+            <div class="progress-info">
+                <span class="progress-label">Progress</span>
+                <span>Year 2 of 4</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Projects</h2>
+    <div class="projects">
+        <div class="card color-1" 
+             data-title="Heart Rate Monitoring System" 
+             data-img="images/project1.jpg" 
+             data-description="This project uses a pulse sensor to monitor a person's heart rate in real-time. If the heart rate falls outside a safe range, it automatically triggers an alert system, sending notifications to caregivers.">
+            <h3>Heart Rate Monitoring System</h3>
+            <p>A mini‑project for monitoring elderly people's heart rate and sending emergency alerts.</p>
+            <a href="javascript:void(0)" class="project-link">View Project</a>
+        </div>
+        <div class="card color-2"
+             data-title="Hospital Security Model"
+             data-img="images/project2.jpg"
+             data-description="An integrated security system for hospitals featuring emergency buttons, a loud buzzer for on-site alerts, and GPS tracking to provide the real-time location of the incident to security personnel.">
+            <h3>Hospital Security Model</h3>
+            <p>Buzzer + GPS model with emergency buttons for safety and tracking.</p>
+            <a href="javascript:void(0)" class="project-link">View Project</a>
+        </div>
+        <div class="card color-3"
+             data-title="Basic Electrical Circuits"
+             data-img="images/project3.jpg"
+             data-description="Hands-on analysis and implementation of fundamental electrical engineering concepts, including Thevenin's and Norton's theorems and the analysis of two-loop circuits to solidify theoretical knowledge.">
+            <h3>Basic Electrical Circuits</h3>
+            <p>Worked on Thevenin/Norton models, two‑loop circuits, and analysis.</p>
+            <a href="javascript:void(0)" class="project-link">View Project</a>
+        </div>
+        <div class="card color-4"
+             data-title="Automatic Traffic Light"
+             data-img="images/project4.jpg"
+             data-description="A project developed using an FPGA board to create an intelligent, automated traffic light controller. The system is designed to manage traffic flow efficiently at intersections without manual intervention.">
+            <h3>Automatic Traffic light</h3>
+            <p>A mini‑project for controlling traffic flow using automated signals, by FPGA board.</p>
+            <a href="javascript:void(0)" class="project-link">View Project</a>
+        </div>
+        <div class="card color-5"
+             data-title="A Safety Band"
+             data-img="images/WhatsApp Image 2025-11-06 at 10.53.49 AM.jpeg,images/WhatsApp Image 2025-11-06 at 10.55.49 AM.jpeg,images/WhatsApp Image 2025-11-06 at 11.18.46 AM.jpeg"
+             data-description="A device for a safety purpose which alerts in emergencies using the latest microcontroller board
+               esp32 c3 supermini, 
+               when the button pressed by the user it sends the current location to the predefined contacts via message and also has function for calling 
+               and it also includes the other feature like a local alert by buzzer.">
+            <h3>A Safety Band </h3>
+            <p>A wearable safety device built with an ESP32-C3 SuperMini. When the user presses a button, it sends their current GPS location to pre-defined contacts via SMS and can also initiate a call. It includes a buzzer for local alerts..</p>
+            <a href="javascript:void(0)" class="project-link">View Project</a>
+        </div>
+        <div class="card color-6"
+             data-title="AutoLumina"
+             data-img="images/WhatsApp Image 2025-11-22 at 9.08.16 PM.jpeg,images/WhatsApp Image 2025-11-22 at 9.08.17 PM.jpeg"
+             data-description="This project is designed to simulate a street light that switches itself ON during the nighttime and OFF during the daytime. An LDR is used as a primary light sensor.When 
+                ambient light falls below a certain threshold, the sensor triggers the circuit to activate the LED. When sufficient light is detected , LED is turned OFF.
+                This ensures efficient energy usage and automated controls without human intervention.">
+            <h3>AutoLumina</h3>
+            <p>this project is an Automatic street light system that uses LDR (Light Dependent Resistor) to detect ambient light levels. The system automatically turns street lights on at dusk and off at dawn, enhancing energy efficiency and reducing manual intervention.</p>
+            <a href="javascript:void(0)" class="project-link">View Project</a>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Contact</h2>
+    <div class="content-card color-contact">
+        <p>Email: <a href="mailto:kunalgajbe2005@gmail.com">kunalgajbe2005@gmail.com</a></p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/kunalgajbeofficial">www.linkedin.com/in/kunalgajbeofficial</a></p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Kunal Gajbe</p>
+</footer>
+
+<!-- The Modal -->
+<div id="projectModal" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <div class="image-container">
+            <img id="modalImg" src="" alt="Project Image">
+            <a class="prev">&#10094;</a>
+            <a class="next">&#10095;</a>
+            <div class="dots-container"></div>
+        </div>
+        <div class="text-container">
+            <h3 id="modalTitle"></h3>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get modal elements
+    const modal = document.getElementById('projectModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const closeButton = document.querySelector('.close-button');
+    const prevButton = document.querySelector('.prev');
+    const nextButton = document.querySelector('.next');
+    const dotsContainer = document.querySelector('.dots-container');
+
+    let currentImages = [];
+    let currentImageIndex = 0;
+
+    // Get all project links
+    const projectLinks = document.querySelectorAll('.project-link');
+
+    projectLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            const card = this.closest('.card');
+            const title = card.getAttribute('data-title');
+            const imgSrc = card.getAttribute('data-img');
+            const description = card.getAttribute('data-description');
+
+            currentImages = imgSrc.split(',').map(item => item.trim());
+            currentImageIndex = 0;
+
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            
+            dotsContainer.innerHTML = ''; // Clear previous dots
+            if (currentImages.length > 1) {
+                currentImages.forEach((_, i) => {
+                    const dot = document.createElement('span');
+                    dot.classList.add('dot');
+                    dot.addEventListener('click', () => showSlide(i));
+                    dotsContainer.appendChild(dot);
+                });
+            }
+            
+            showSlide(currentImageIndex);
+
+            modal.style.display = 'flex'; // Use flex to center vertically
+        });
+    });
+
+    function showSlide(n) {
+        currentImageIndex = n;
+        modalImg.src = currentImages[currentImageIndex];
+
+        const dots = document.querySelectorAll('.dot');
+        dots.forEach(dot => dot.classList.remove('active'));
+        
+        if (currentImages.length > 1) {
+            dots[currentImageIndex].classList.add('active');
+            prevButton.style.display = 'block';
+            nextButton.style.display = 'block';
+        } else {
+            prevButton.style.display = 'none';
+            nextButton.style.display = 'none';
+        }
+    }
+
+    function nextSlide() {
+        const newIndex = (currentImageIndex + 1) % currentImages.length;
+        showSlide(newIndex);
+    }
+
+    function prevSlide() {
+        const newIndex = (currentImageIndex - 1 + currentImages.length) % currentImages.length;
+        showSlide(newIndex);
+    }
+
+    function closeModal() {
+        modal.style.display = 'none';
+    }
+
+    prevButton.addEventListener('click', prevSlide);
+    nextButton.addEventListener('click', nextSlide);
+    closeButton.addEventListener('click', closeModal);
+    window.addEventListener('click', function(event) {
+        if (event.target == modal) {
+            closeModal();
+        }
+    });
+});
+</script>
+
+</body>
+</html>
